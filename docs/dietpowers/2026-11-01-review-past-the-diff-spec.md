@@ -46,13 +46,26 @@ Exact text, in fenced blocks. Line wrapping may follow each file's existing styl
    If several findings share one cause, or together show the approach itself is wrong, open the report with `Summary:` in one or two sentences naming the cause and the findings. Otherwise write no `Summary:` line.
    ```
    In `spec-reviewer.md` and `plan-reviewer.md` it goes on its own line, after a blank line, directly before `For each finding:`. In `code-reviewer.md` it goes directly under `## Output Format`, before `For each bug found:`.
-5. `skills/adversarial-review/SKILL.md`, step 5: after the sentence beginning `This question is not a tracker item`, add:
-   ```
-   If the report opens with a Summary, record it in the tracker's `Summary:` line and give it to your partner in plain words before your first finding question in that pass, or before the report if no finding is asked. If the report ends with `Not read:`, copy that line into the tracker and repeat it in your final report.
-   ```
+5. `skills/adversarial-review/SKILL.md`:
+   - Step 4: ``and write every finding into it at once as an unchecked `open` item, so none is lost`` becomes:
+     ```
+     and write every finding into it at once as an unchecked `open` item, with the report's `Summary:` and `Not read:` lines if it has them, so none is lost
+     ```
+   - Step 5: after the sentence beginning `This question is not a tracker item`, add:
+     ```
+     If the report has a `Summary:`, give it to your partner in plain words before your first finding question in that pass, or before the report if no finding is asked. Repeat any `Not read:` line in your final report.
+     ```
+   - Step 6: after the sentence beginning `For code, start each fix with a test`, add:
+     ```
+     When the finding is about a test, show instead that the new or corrected test fails while the behavior it covers is broken, then restore the code; removing a test needs no failing test first.
+     ```
+   - Step 7: ``write all its findings as `open` review-2 items and set`` becomes:
+     ```
+     write all its findings as `open` review-2 items, with any `Summary:` and `Not read:` lines, and set
+     ```
 6. `shared/trackers.md`, review tracker header: a new bullet directly after the `Goal:` bullet:
    ```
-   - `Summary:` the reviewer's summary of a shared cause, one per pass, written only when its report gave one; a tracker without it is not missing a field.
+   - `Summary:` the reviewer's summary of a shared cause, and `Not read:` what it could not read, one of each per pass, written only when its report has them; a tracker without them is not missing a field.
    ```
 7. `docs/background.md` (the per-skill changes, moved there from `README.md`):
    - The brainstorm bullet `Asks only questions that change the design`: after `failure and rerun behavior`, insert:
@@ -78,6 +91,8 @@ Exact text, in fenced blocks. Line wrapping may follow each file's existing styl
      - Not a request for more tests. Report missing coverage only for a behavior the spec states, naming the behavior and the break no test would catch.
      ```
 
+> **Changed 2026-12-23:** Constraints 5 and 6: the summary and `Not read:` lines are saved with the findings in steps 4 and 7 (from step 5), and step 6 gains a rule for findings about tests. Why: the code review found that a session ending after step 4 lost both lines, and that a missing test for working code cannot fail first. Approved by the partner's instruction to take recommended fixes; listed in the pull request for their review.
+
 ## Design
 
 Text edits and their checks; no new files, inputs or skills.
@@ -88,7 +103,7 @@ Text edits and their checks; no new files, inputs or skills.
 | Spec reviewer | Review kept behavior as design; check empty results and the cost of stated failure behavior | Same placeholders and finding format; check 3's wording changes |
 | Code reviewer | Review moved code as new; read callees and name what it could not read; report harm from following the spec as `Category: Spec`; check that tests can catch a break | Same placeholders and finding format; one new category value |
 | Reviewer summary | Name a shared cause when findings have one | An optional `Summary:` line opening the report |
-| Review skill step 5 | Record the summary and show it before the first finding question of the pass | The new tracker `Summary:` line |
+| Review skill steps 4 to 7 | Save the summary and `Not read:` lines with the findings; show the summary before the first finding question of the pass; prove a test fix by breaking the behavior | The new tracker `Summary:` and `Not read:` lines |
 | `check-skills.sh` | Assert the new text and the absence of the replaced text | Exits 0, or prints one `FAIL:` line per violation |
 
 Data flow: the review skill dispatches the reviewer as today. A report that opens with `Summary:` has it copied into the tracker header and told to the partner before the first finding question of that pass, in the same slot #30 uses for notices. A `Category: Spec` finding follows step 5 like any other: the partner is asked, unless it is a major that plainly does not block the recorded goal, which is deferred with a notice. Step 6 already routes a fix that changes the spec through `dietpowers:update-spec`; no new handling is added.
@@ -101,32 +116,32 @@ No new placeholder inputs and no new external calls.
 
 | Case | Behavior |
 |---|---|
-| A reviewer report opens with `Summary:` | Recorded in the tracker's `Summary:` line for that pass and told to the partner before the first finding question of the pass, or before the report if none is asked |
+| A reviewer report opens with `Summary:` | Saved in the tracker with the findings and told to the partner before the first finding question of the pass, or before the report if none is asked |
 | No `Summary:` | No line written, nothing told |
 | A summary in the second pass (fix check) | Same rule, for that pass; the first pass's line stays |
 | A code finding with `Category: Spec` | Follows step 5: asked, unless it is a major that plainly does not block the recorded goal, which is deferred with a notice; a fix goes through `dietpowers:update-spec` |
 | A code review given `REQUIREMENTS` and no spec | Harm from following them is also `Category: Spec`; with no approved spec to update, it is fixed as an ordinary finding |
-| The code reviewer cannot read all the moved code or callees | It ends its report with `Not read:`; the review copies the line into the tracker and repeats it in the final report |
+| The code reviewer cannot read all the moved code or callees | It ends its report with `Not read:`; the review saves the line in the tracker with the findings and repeats it in the final report |
 | Resume with a tracker that has no `Summary:` line | Not a missing field; resume proceeds |
 
 ## Success criteria
 
 Each is checked by `bash tests/skills/check-skills.sh`, which exits 0 after the change.
 
-1. `skills/brainstorm/SKILL.md` contains `how often and how unattended the code will run` and `returns something well-formed but empty, or is rerun`, and no longer contains `what should happen when each external call fails or is rerun.`
+1. `skills/brainstorm/SKILL.md` contains `how often and how unattended the code will run` and `returns something well-formed but empty, or is rerun`, `whether behavior kept from existing code still fits the new use`, and no longer contains `what should happen when each external call fails or is rerun.`
 2. `spec-reviewer.md` contains `Behavior the spec keeps from existing code ("as today") is part of the design` and `3. Unstated or costly failure.`, and no longer contains `3. Unstated failure.`
 3. `spec-reviewer.md` contains `told apart from a real result` and `cost when the code runs as often as the spec says`.
 4. `code-reviewer.md` contains `which is reviewed as new code`, `report it with Category: Spec`, `Read the functions the changed code calls outside the diff`, `[from checklist above, or Spec]`, `Perf, Spec.` and ``end the report with `Not read:` ``
 5. `spec-reviewer.md`, `plan-reviewer.md` and `code-reviewer.md` each contain `If several findings share one cause`.
-6. `adversarial-review/SKILL.md` contains `If the report opens with a Summary, record it in the tracker's` and `copy that line into the tracker and repeat it in your final report`.
-7. `shared/trackers.md` contains `` `Summary:` the reviewer's summary of a shared cause `` and `a tracker without it is not missing a field`.
+6. `adversarial-review/SKILL.md` contains ``If the report has a `Summary:`, give it to your partner in plain words before your first finding question in that pass``, ``Repeat any `Not read:` line in your final report``, ``with the report's `Summary:` and `Not read:` lines if it has them``, ``review-2 items, with any `Summary:` and `Not read:` lines`` and `fails while the behavior it covers is broken`.
+7. `shared/trackers.md` contains `` `Summary:` the reviewer's summary of a shared cause ``, ``and `Not read:` what it could not read`` and `a tracker without them is not missing a field`.
 8. `docs/background.md` contains `whether kept behavior still fits`, `behavior kept from existing code` and `reports harm from following the spec as a Spec finding`.
 9. Every check `check-skills.sh` ran before this change still passes.
-10. `code-reviewer.md` contains `a test that checks its own setup`, `is a change detector: report it as LOW` and `Report missing coverage only for a behavior the spec states`, and no longer contains `Not a test review`; `docs/background.md` contains `spec behavior no test would catch breaking`.
+10. `code-reviewer.md` contains ``Otherwise write no `Summary:` line.``, `and what you did not read, even when you found no bugs`, `a test no production change could fail`, `stated failure behavior in the spec that no test would catch breaking`, `a test that checks its own setup`, `is a change detector: report it as LOW` and `Report missing coverage only for a behavior the spec states`, and no longer contains `Not a test review`; `docs/background.md` contains `spec behavior no test would catch breaking`.
 
 ## Assumptions
 
-1. Behavior is judged by reading and by the next real project run with the dev plugin, which records skill problems in `.dietpowers/problems.md`; the partner chose no scored reruns ("i don't want to make this quantitative"). That waives the question probe (`tests/question-probe/`) for this change too, although Constraint 5 edits review step 5, which it tests.
+1. Behavior is judged by reading and by the next real project run with the dev plugin, which records skill problems in `.dietpowers/problems.md`; the partner chose no scored reruns ("i don't want to make this quantitative"). That waives the question probe (`tests/question-probe/`) for this change too, although Constraint 5 edits the review steps it tests.
 2. The xdg `code-review-agent` prompt itself has no instruction to price failures, read callees or check moved code; on #366 those came from the dispatching session's added focus. Its likely contributions, used here: correctness judged without treating the spec as settled, attention to surrounding context, and findings framed together. Unverified beyond one steered run (#366) and one unsteered run (#373).
 3. Spec check 3's cost question needs the spec to say how often the code runs. Brainstorm step 5 now asks it. A spec written without brainstorm may not say, and the reviewer then reports nothing about cost; the partner accepted that gap.
 4. #30 merged as #32 and shipped in 0.2.0; this branch is rebased onto it.

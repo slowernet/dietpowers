@@ -42,13 +42,26 @@ Exact text, in fenced blocks. Line wrapping may follow each file's existing styl
    If several findings share one cause, or together show the approach itself is wrong, open the report with `Summary:` in one or two sentences naming the cause and the findings. Otherwise write no `Summary:` line.
    ```
    In `spec-reviewer.md` and `plan-reviewer.md` it goes on its own line, after a blank line, directly before `For each finding:`. In `code-reviewer.md` it goes directly under `## Output Format`, before `For each bug found:`.
-5. `skills/adversarial-review/SKILL.md`, step 5: after the sentence beginning `This question is not a tracker item`, add:
-   ```
-   If the report opens with a Summary, record it in the tracker's `Summary:` line and give it to your partner in plain words before your first finding question in that pass, or before the report if no finding is asked. If the report ends with `Not read:`, copy that line into the tracker and repeat it in your final report.
-   ```
+5. `skills/adversarial-review/SKILL.md`:
+   - Step 4: ``and write every finding into it at once as an unchecked `open` item, so none is lost`` becomes:
+     ```
+     and write every finding into it at once as an unchecked `open` item, with the report's `Summary:` and `Not read:` lines if it has them, so none is lost
+     ```
+   - Step 5: after the sentence beginning `This question is not a tracker item`, add:
+     ```
+     If the report has a `Summary:`, give it to your partner in plain words before your first finding question in that pass, or before the report if no finding is asked. Repeat any `Not read:` line in your final report.
+     ```
+   - Step 6: after the sentence beginning `For code, start each fix with a test`, add:
+     ```
+     When the finding is about a test, show instead that the new or corrected test fails while the behavior it covers is broken, then restore the code; removing a test needs no failing test first.
+     ```
+   - Step 7: ``write all its findings as `open` review-2 items and set`` becomes:
+     ```
+     write all its findings as `open` review-2 items, with any `Summary:` and `Not read:` lines, and set
+     ```
 6. `shared/trackers.md`, review tracker header: a new bullet directly after the `Goal:` bullet:
    ```
-   - `Summary:` the reviewer's summary of a shared cause, one per pass, written only when its report gave one; a tracker without it is not missing a field.
+   - `Summary:` the reviewer's summary of a shared cause, and `Not read:` what it could not read, one of each per pass, written only when its report has them; a tracker without them is not missing a field.
    ```
 7. `docs/background.md` (the per-skill changes, moved there from `README.md`):
    - The brainstorm bullet `Asks only questions that change the design`: after `failure and rerun behavior`, insert:
@@ -73,6 +86,8 @@ Exact text, in fenced blocks. Line wrapping may follow each file's existing styl
      ```
      - Not a request for more tests. Report missing coverage only for a behavior the spec states, naming the behavior and the break no test would catch.
      ```
+
+> **Changed 2026-12-23:** see the spec's note under Constraints.
 
 ## References
 
@@ -100,15 +115,15 @@ Tests: these assertions, copied from the spec's success criteria. Removing or re
 
 Each is checked by `bash tests/skills/check-skills.sh`, which exits 0 after the change.
 
-1. `skills/brainstorm/SKILL.md` contains `how often and how unattended the code will run` and `returns something well-formed but empty, or is rerun`, and no longer contains `what should happen when each external call fails or is rerun.`
+1. `skills/brainstorm/SKILL.md` contains `how often and how unattended the code will run` and `returns something well-formed but empty, or is rerun`, `whether behavior kept from existing code still fits the new use`, and no longer contains `what should happen when each external call fails or is rerun.`
 2. `spec-reviewer.md` contains `Behavior the spec keeps from existing code ("as today") is part of the design` and `3. Unstated or costly failure.`, and no longer contains `3. Unstated failure.`
 3. `spec-reviewer.md` contains `told apart from a real result` and `cost when the code runs as often as the spec says`.
 4. `code-reviewer.md` contains `which is reviewed as new code`, `report it with Category: Spec`, `Read the functions the changed code calls outside the diff`, `[from checklist above, or Spec]`, `Perf, Spec.` and ``end the report with `Not read:` ``
 5. `spec-reviewer.md`, `plan-reviewer.md` and `code-reviewer.md` each contain `If several findings share one cause`.
-6. `adversarial-review/SKILL.md` contains `If the report opens with a Summary, record it in the tracker's` and `copy that line into the tracker and repeat it in your final report`.
-7. `shared/trackers.md` contains `` `Summary:` the reviewer's summary of a shared cause `` and `a tracker without it is not missing a field`.
+6. `adversarial-review/SKILL.md` contains ``If the report has a `Summary:`, give it to your partner in plain words before your first finding question in that pass``, ``Repeat any `Not read:` line in your final report``, ``with the report's `Summary:` and `Not read:` lines if it has them``, ``review-2 items, with any `Summary:` and `Not read:` lines`` and `fails while the behavior it covers is broken`.
+7. `shared/trackers.md` contains `` `Summary:` the reviewer's summary of a shared cause ``, ``and `Not read:` what it could not read`` and `a tracker without them is not missing a field`.
 8. `docs/background.md` contains `whether kept behavior still fits`, `behavior kept from existing code` and `reports harm from following the spec as a Spec finding`.
 9. Every check `check-skills.sh` ran before this change still passes.
-10. `code-reviewer.md` contains `a test that checks its own setup`, `is a change detector: report it as LOW` and `Report missing coverage only for a behavior the spec states`, and no longer contains `Not a test review`; `docs/background.md` contains `spec behavior no test would catch breaking`.
+10. `code-reviewer.md` contains ``Otherwise write no `Summary:` line.``, `and what you did not read, even when you found no bugs`, `a test no production change could fail`, `stated failure behavior in the spec that no test would catch breaking`, `a test that checks its own setup`, `is a change detector: report it as LOW` and `Report missing coverage only for a behavior the spec states`, and no longer contains `Not a test review`; `docs/background.md` contains `spec behavior no test would catch breaking`.
 
 Run: `bash tests/skills/check-skills.sh`, expected to print `PASS:` and exit 0.
