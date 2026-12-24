@@ -62,6 +62,7 @@ The longer version is in [Background](docs/background.md).
 
 ## Changelog
 
+- [0.3.0](https://github.com/slowernet/dietpowers/releases/tag/v0.3.0) (2026-12-23) reviews catch harm the spec asks for, prove their findings, and fix small ones only if you pick them
 - [0.2.0](https://github.com/slowernet/dietpowers/releases/tag/v0.2.0) (2026-12-23) makes questions easier to answer on first read
 - [0.1.0](https://github.com/slowernet/dietpowers/releases/tag/v0.1.0) (2026-10-04) first release
 
