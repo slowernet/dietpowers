@@ -53,7 +53,7 @@ Exact text, in fenced blocks. Line wrapping may follow each file's existing styl
      ```
    - Step 5: after the sentence beginning `This question is not a tracker item`, add:
      ```
-     If the report has a `Summary:`, give it to your partner in plain words before your first finding question in that pass, or before the report if no finding is asked. Repeat any `Not read:` line in your final report.
+     If the tracker has a `Summary:` for this pass, give it to your partner in plain words before your first finding question in that pass, or before the report if no finding is asked. Repeat any `Not read:` line in your final report.
      ```
    - Step 6: after the sentence beginning `For code, start each fix with a test`, add:
      ```
@@ -65,7 +65,7 @@ Exact text, in fenced blocks. Line wrapping may follow each file's existing styl
      ```
 6. `shared/trackers.md`, review tracker header: a new bullet directly after the `Goal:` bullet:
    ```
-   - `Summary:` the reviewer's summary of a shared cause, and `Not read:` what it could not read, one of each per pass, written only when its report has them; a tracker without them is not missing a field.
+   - `Summary:` the reviewer's summary of a shared cause, and `Not read:` what it could not read, one of each per pass, naming the pass, written only when its report has them; a tracker without them is not missing a field.
    ```
 7. `docs/background.md` (the per-skill changes, moved there from `README.md`):
    - The brainstorm bullet `Asks only questions that change the design`: after `failure and rerun behavior`, insert:
@@ -96,9 +96,9 @@ Exact text, in fenced blocks. Line wrapping may follow each file's existing styl
    ```
    In `docs/background.md`, the `plan-reviewer.md` bullet's `tests that cannot fail` becomes `tests that cannot fail or only restate a static file`.
 
-> **Changed 2026-12-23:** Constraints 5 and 6: the summary and `Not read:` lines are saved with the findings in steps 4 and 7 (from step 5), and step 6 gains a rule for findings about tests. Why: the code review found that a session ending after step 4 lost both lines, and that a missing test for working code cannot fail first. Made under the partner's instructions of 2026-12-23 to take the recommended solutions and finish #31; the pull request lists it for their review.
+> **Changed 2026-12-23:** Constraints 5 and 6: step 5 reads the summary from the tracker, so a resumed review still gives it; the summary and `Not read:` lines are saved with the findings in steps 4 and 7 (from step 5), and step 6 gains a rule for findings about tests. Why: the code review found that a session ending after step 4 lost both lines, and that a missing test for working code cannot fail first. Made under the partner's instructions of 2026-12-23 to take the recommended solutions and finish #31; the pull request lists it for their review.
 
-> **Changed 2026-12-23 (test checks):** Constraint 8 and new Constraint 9: the code and plan reviewers treat a test that only restates a static file or a declared value as a finding, and never ask for one (from: only values the spec does not state). The success criteria no longer test prompt wording; the checks fall from 37 to the 8 that keep two labels in step across files. Why: the code reviewer had asked for tests of this change's own wording. Requested by the partner: "we never want to test things that are essentially static files or other truisms".
+> **Changed 2026-12-23 (test checks):** Constraint 8, new Constraint 9 and the matching text in Constraint 7: the code and plan reviewers treat a test that only restates a static file or a declared value as a finding, and never ask for one (from: only values the spec does not state). The success criteria no longer test prompt wording; the checks fall from 37 to the 8 that keep two labels in step across files. Why: the code reviewer had asked for tests of this change's own wording. Requested by the partner: "we never want to test things that are essentially static files or other truisms".
 
 ## Design
 

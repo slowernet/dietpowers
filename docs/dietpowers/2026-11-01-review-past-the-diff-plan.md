@@ -49,7 +49,7 @@ Exact text, in fenced blocks. Line wrapping may follow each file's existing styl
      ```
    - Step 5: after the sentence beginning `This question is not a tracker item`, add:
      ```
-     If the report has a `Summary:`, give it to your partner in plain words before your first finding question in that pass, or before the report if no finding is asked. Repeat any `Not read:` line in your final report.
+     If the tracker has a `Summary:` for this pass, give it to your partner in plain words before your first finding question in that pass, or before the report if no finding is asked. Repeat any `Not read:` line in your final report.
      ```
    - Step 6: after the sentence beginning `For code, start each fix with a test`, add:
      ```
@@ -61,7 +61,7 @@ Exact text, in fenced blocks. Line wrapping may follow each file's existing styl
      ```
 6. `shared/trackers.md`, review tracker header: a new bullet directly after the `Goal:` bullet:
    ```
-   - `Summary:` the reviewer's summary of a shared cause, and `Not read:` what it could not read, one of each per pass, written only when its report has them; a tracker without them is not missing a field.
+   - `Summary:` the reviewer's summary of a shared cause, and `Not read:` what it could not read, one of each per pass, naming the pass, written only when its report has them; a tracker without them is not missing a field.
    ```
 7. `docs/background.md` (the per-skill changes, moved there from `README.md`):
    - The brainstorm bullet `Asks only questions that change the design`: after `failure and rerun behavior`, insert:
@@ -107,7 +107,7 @@ Exact text, in fenced blocks. Line wrapping may follow each file's existing styl
 Files:
 - Modify: `tests/skills/check-skills.sh`, `skills/brainstorm/SKILL.md`, `skills/adversarial-review/spec-reviewer.md`, `skills/adversarial-review/plan-reviewer.md`, `skills/adversarial-review/code-reviewer.md`, `skills/adversarial-review/SKILL.md`, `shared/trackers.md`, `docs/background.md`
 
-Interfaces: none change except the reviewer reports, which may open with `Summary:` and end with `Not read:`, and may use `Category: Spec`; and the review tracker header, which may hold a `Summary:` line.
+Interfaces: none change except the reviewer reports, which may open with `Summary:` and end with `Not read:`, and may use `Category: Spec`; and the review tracker header, which may hold `Summary:` and `Not read:` lines.
 
 Context: Global Constraints 1 to 9 hold the text to use; References above.
 
@@ -117,8 +117,6 @@ Behavior:
 3. In `code-reviewer.md` the first occurrence of `Category: [from checklist above]` is the only one; the summary table and its example rows are unchanged.
 
 Tests: the spec's success criteria.
-
-Each is checked by `bash tests/skills/check-skills.sh`, which exits 0 after the change.
 
 1. The wording in Constraints 1 to 9 is in the files it names. Checked by reading the pull request's diff, with no standing test, because a test that a file contains its own text proves nothing.
 2. `bash tests/skills/check-skills.sh` exits 0, and fails if `` `Summary:` `` is missing from any of the three reviewer prompts, `adversarial-review/SKILL.md` or `shared/trackers.md`, or `` `Not read:` `` from `code-reviewer.md`, `adversarial-review/SKILL.md` or `shared/trackers.md`.
