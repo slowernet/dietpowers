@@ -2,9 +2,9 @@
 
 **Work in progress**
 
-dietpowers is a Claude Code plugin that takes a piece of work from idea to merged code: a spec, a plan, then code written test first, with a hostile review of each. You make the decisions, one question at a time. It is opinionated, and tuned for the latest Opus models (`claude-opus-5-5` at time of writing).
+dietpowers is a Claude Code SDLC plugin that takes a piece of work from idea to merged code: a spec, a plan, then code written test first, with a hostile review of each. You make the decisions, one question at a time, with prompts tuned for latest Opus models.
 
-It is built on [Superpowers](https://github.com/obra/superpowers) by [Jesse Vincent](https://blog.fsck.com) and [Prime Radiant](https://primeradiant.com/), by way of [superpowers-slim](https://github.com/tim-hub/superpowers-slim), a cut-down fork by [Tim Bai](https://tim.bai.uno/). The method and most of the skills started there. [Background](docs/background.md) covers why this fork exists, how it differs, and what changed in each skill.
+It's a cut down and revised fork of [Superpowers](https://github.com/obra/superpowers) by [Jesse Vincent](https://blog.fsck.com) and [Prime Radiant](https://primeradiant.com/).
 
 ## Install
 
@@ -15,7 +15,7 @@ It is built on [Superpowers](https://github.com/obra/superpowers) by [Jesse Vinc
 
 ## Use
 
-There is no session-start hook, so skills usually won't start on their own. Start a piece of work by typing the skill as a slash command, followed by what you want:
+Start a piece of work by typing the skill as a slash command, followed by what you want:
 
 ```
 /dietpowers:brainstorm add a CSV export to the reports page
@@ -51,11 +51,14 @@ triage-open-items          open items: group, match the backlog, file, keep or d
 
 I'm a grateful Superpowers user, but models have improved since late 2025, and parts of its workflow had started to slow me down. I wanted:
 
-- Each skill to hand on to the next, so no step gets skipped.
+- Each skill to hand on to the next, so nothing gets skipped.
 - The spec to be kept up to date as decisions are made down the line.
-- A hostile review of the spec and the plan, to catch mistakes before they reach the code.
+- When needed, a short research step into best practices before design.
+- An adversarial review of the spec and the plan, to catch mistakes before they reach the code.
 - One decision at a time, with the reasoning alongside and room to push back, propose my own answer or pause.
 - Prompts tuned for Claude Code and the newest Opus models.
+
+The longer version is in [Background](docs/background.md).
 
 ## Changelog
 

@@ -14,7 +14,7 @@
 
 ## Testing
 
-Run `bash tests/skills/check-skills.sh` after any skill edit. The script is the only record of the mechanical rules (frontmatter keys and size, the ban on `@` links, references to renamed or deleted skills) and of the text the flow depends on (question endings, commit rules, the tracker file, reviewer severity and fix checks, the brainstorm research step, open items and triage, the shared files and the review's pointer to `making-recommendations.md`, README wording), so read its failure output.
+Run `bash tests/skills/check-skills.sh` after any skill edit. The script is the only record of the mechanical rules (frontmatter keys and size, the ban on `@` links, references to renamed or deleted skills) and of the text the flow depends on (question endings, commit rules, the tracker file, reviewer severity and fix checks, the brainstorm research step, open items and triage, the shared files and the review's pointer to `making-recommendations.md`, wording in the README and `docs/background.md`), so read its failure output.
 
 `docs/testing.md` explains the behavioral tests and how to read their results.
 
@@ -22,7 +22,7 @@ To try the flow on a real project, load the dev companion plugin as well: `claud
 
 ## Communication and writing style
 
-These rules apply to docs and reports. Skill and reviewer prompts follow current prompting guidance for the target model instead (see the README's sources).
+These rules apply to docs and reports. Skill and reviewer prompts follow current prompting guidance for the target model instead (see the sources in `docs/background.md`).
 
 ### Reading level and plainness
 - Write for a smart non-specialist. Short, plain sentences.

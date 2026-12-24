@@ -131,9 +131,9 @@ F="$SKILLS_DIR/finish-branch/SKILL.md"
 grep -qF ".dietpowers/trackers/" "$F" || fail "finish-branch: does not read the trackers"
 grep -qF "findings rejected with the reason" "$F" && fail "finish-branch: old review bullet"
 
-# README describes the current loop, questions and commits.
+# README and docs/background.md describe the current loop, questions and commits.
 for gone in "one re-review" "section in the spec or plan" "multiple choice" "splitting shared files by task"; do
-  grep -qiF "$gone" README.md && fail "README.md: stale text '$gone'"
+  grep -qiF "$gone" README.md docs/background.md && fail "README.md or docs/background.md: stale text '$gone'"
 done
 
 # Brainstorm researcher prompt.
@@ -156,14 +156,14 @@ for want in "Research:" "skipped, <reason>"; do
 done
 grep -qF "brainstorm step 3 is incomplete" "$T" && fail "trackers.md: old brainstorm step reference"
 
-# README describes the new research step.
-grep -qF "New research step for well-known problems" README.md && fail "README.md: old research-step bullet"
-grep -qF "No research:" README.md || fail "README.md: no description of the research step"
+# docs/background.md describes the research step.
+grep -qF "New research step for well-known problems" docs/background.md && fail "docs/background.md: old research-step bullet"
+grep -qF "No research:" docs/background.md || fail "docs/background.md: no description of the research step"
 
 # Working state lives in .dietpowers/, outside the protected .claude/ directory.
-if grep -rqF ".claude/dietpowers" "$SKILLS_DIR" dev README.md AGENTS.md docs/testing.md; then
+if grep -rqF ".claude/dietpowers" "$SKILLS_DIR" dev README.md AGENTS.md docs/testing.md docs/background.md; then
   fail "old .claude/dietpowers path still referenced"
-  grep -rnF ".claude/dietpowers" "$SKILLS_DIR" dev README.md AGENTS.md docs/testing.md | sed 's/^/    /'
+  grep -rnF ".claude/dietpowers" "$SKILLS_DIR" dev README.md AGENTS.md docs/testing.md docs/background.md | sed 's/^/    /'
 fi
 grep -qF "\`.dietpowers/trackers/\`" "$T" || fail "trackers.md: working directory is not .dietpowers/"
 grep -qF ".dietpowers/.gitignore" dev/hooks/problem-log.md || fail "dev problem log: does not keep .dietpowers/ out of git"
@@ -211,7 +211,7 @@ for want in "there is no paused triage" "failed filing"; do
   grep -qF "$want" "$T" || fail "trackers.md: missing '$want'"
 done
 grep -qF "in group order" "$SKILLS_DIR/triage-open-items/SKILL.md" || fail "triage-open-items: groups not written to the file"
-grep -qF "and open items" README.md && fail "README.md: 'open items' used for anything left open"
+grep -qF "and open items" README.md docs/background.md && fail "README.md or docs/background.md: 'open items' used for anything left open"
 
 
 # Making recommendations: one shared file, read at the start of review step 5 only; no out-of-scope special rule.
