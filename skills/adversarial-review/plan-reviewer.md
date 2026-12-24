@@ -20,7 +20,8 @@ Check:
 4. Failure paths. Every external call in the plan has planned behaviour for failure, timeout,
    partial success and rerun, as the spec requires.
 5. Tests that cannot fail. For each planned test, name the production change that would make
-   it fail. A test with no such change is a finding.
+   it fail. A test with no such change is a finding, and so is one that only restates a static
+   file or a declared value.
 6. Seams. Places where two tasks each look right alone but their outputs do not fit together.
 7. Context. A task needs a fact (a version, a signature, a limit, a file to imitate) that
    neither its Context nor the plan's References provides, or a plan reference contradicts

@@ -214,32 +214,12 @@ grep -qF "in group order" "$SKILLS_DIR/triage-open-items/SKILL.md" || fail "tria
 grep -qF "and open items" README.md docs/background.md && fail "README.md or docs/background.md: 'open items' used for anything left open"
 
 
-# Review past the diff: how the code runs, kept behavior, callees, harm from the spec, tests, and a shared-cause summary.
-SR="$SKILLS_DIR/adversarial-review/spec-reviewer.md"
-CR="$SKILLS_DIR/adversarial-review/code-reviewer.md"
-for want in "how often and how unattended the code will run" "returns something well-formed but empty, or is rerun" "whether behavior kept from existing code still fits the new use"; do
-  grep -qF "$want" "$B" || fail "brainstorm SKILL.md: missing '$want'"
+# Labels the reviewers write and the review copies into its tracker; renaming one side breaks the hand-off.
+for f in "$R" "$T" "$SKILLS_DIR"/adversarial-review/{spec,plan,code}-reviewer.md; do
+  grep -qF '`Summary:`' "$f" || fail "$f: no Summary: label"
 done
-grep -qF "what should happen when each external call fails or is rerun." "$B" && fail "brainstorm SKILL.md: old step 5"
-for want in 'Behavior the spec keeps from existing code ("as today") is part of the design' "3. Unstated or costly failure." "told apart from a real result" "cost when the code runs as often as the spec says"; do
-  grep -qF "$want" "$SR" || fail "spec-reviewer.md: missing '$want'"
-done
-grep -qF "3. Unstated failure." "$SR" && fail "spec-reviewer.md: old check 3"
-for want in "which is reviewed as new code" "report it with Category: Spec" "Read the functions the changed code calls outside the diff" "[from checklist above, or Spec]" "Perf, Spec." 'end the report with `Not read:`' "a test that checks its own setup" "is a change detector: report it as LOW" "Report missing coverage only for a behavior the spec states" 'Otherwise write no `Summary:` line.' "and what you did not read, even when you found no bugs" "a test no production change could fail" "stated failure behavior in the spec that no test would catch breaking"; do
-  grep -qF "$want" "$CR" || fail "code-reviewer.md: missing '$want'"
-done
-grep -qF "Not a test review" "$CR" && fail "code-reviewer.md: still says 'Not a test review'"
-for n in spec-reviewer plan-reviewer code-reviewer; do
-  grep -qF "If several findings share one cause" "$SKILLS_DIR/adversarial-review/$n.md" || fail "$n.md: no shared-cause summary"
-done
-for want in 'If the report has a `Summary:`, give it to your partner in plain words before your first finding question in that pass, or before the report if no finding is asked. Repeat any `Not read:` line in your final report' "with the report's \`Summary:\` and \`Not read:\` lines if it has them" 'review-2 items, with any `Summary:` and `Not read:` lines' "fails while the behavior it covers is broken, then restore the code; removing a test needs no failing test first"; do
-  grep -qF "$want" "$R" || fail "review SKILL.md: missing '$want'"
-done
-for want in "\`Summary:\` the reviewer's summary of a shared cause" 'and `Not read:` what it could not read' "a tracker without them is not missing a field"; do
-  grep -qF "$want" "$T" || fail "trackers.md: missing '$want'"
-done
-for want in "whether kept behavior still fits" "behavior kept from existing code" "reports harm from following the spec as a Spec finding" "spec behavior no test would catch breaking"; do
-  grep -qF "$want" docs/background.md || fail "docs/background.md: missing '$want'"
+for f in "$R" "$T" "$SKILLS_DIR/adversarial-review/code-reviewer.md"; do
+  grep -qF '`Not read:`' "$f" || fail "$f: no Not read: label"
 done
 
 # Making recommendations: one shared file, read at the start of review step 5 only; no out-of-scope special rule.

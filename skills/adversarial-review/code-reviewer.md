@@ -37,7 +37,7 @@ This review is read-only. Do not change the working tree, the index, HEAD, or br
 - State each function's contract before reading its body. Does the body match?
 - Assume every variable is in its worst valid state until proven otherwise.
 - Assume every external call fails.
-- For each new or changed test, name the production change that would make it fail. Report as a bug, at least MEDIUM: a test no production change could fail; a test that checks its own setup, such as an assertion on a mock or an expected value computed by the code under test; and a success criterion or stated failure behavior in the spec that no test would catch breaking. A test that fails only when a deliberate value the spec does not state changes, such as a stylesheet value, copy text or a config default, is a change detector: report it as LOW.
+- For each new or changed test, name the production change that would make it fail. Report as a bug, at least MEDIUM: a test no production change could fail; a test that checks its own setup, such as an assertion on a mock or an expected value computed by the code under test; and a success criterion or stated failure behavior in the spec that no test would catch breaking. A test that only restates a static file or a declared value, such as prompt wording, a document, a stylesheet value or a config default, is a change detector: report it as LOW. Never ask for one, even when the spec states the text; ask for a test of the behavior that depends on it.
 
 ## Review Checklist
 
