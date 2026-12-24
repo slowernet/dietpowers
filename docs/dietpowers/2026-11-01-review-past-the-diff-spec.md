@@ -33,11 +33,11 @@ Exact text, in fenced blocks. Line wrapping may follow each file's existing styl
 3. `skills/adversarial-review/code-reviewer.md`:
    - The Scope paragraph is replaced in full by:
      ```
-     Scope: every change since the base, committed or not, including code the change moves or rewrites (`git mv` too), which is reviewed as new code. Behavior the spec or plan requires that is missing or wrong is a bug. Where following the spec causes harm, such as lost or silently wrong data, multiplied cost, or a state that cannot be recovered, report it with Category: Spec, naming the spec line, the harm and the trigger.
+     Scope: every change since the base, committed or not, including code the change moves or rewrites (`git mv` too), which is reviewed as new code. Behavior the spec or plan requires that is missing or wrong is a bug. Where following the spec or `REQUIREMENTS` causes harm, such as lost or silently wrong data, multiplied cost, or a state that cannot be recovered, report it with Category: Spec, naming the line, the harm and the trigger.
      ```
    - After `Bugs hide in how new code interacts with the code around it.`, add:
      ```
-     Read the functions the changed code calls outside the diff too, and judge how they combine with it. If you cannot read all of it, name what you did not read.
+     Read the functions the changed code calls outside the diff too, and judge how they combine with it. If you cannot read all of the moved code or those functions, end the report with `Not read:` and what you did not read, even when you found no bugs.
      ```
    - In the output format, `Category: [from checklist above]` becomes `Category: [from checklist above, or Spec]`.
    - In the short category names line, `Perf.` becomes `Perf, Spec.`; the rest of the line is unchanged.
@@ -48,7 +48,7 @@ Exact text, in fenced blocks. Line wrapping may follow each file's existing styl
    In `spec-reviewer.md` and `plan-reviewer.md` it goes on its own line, after a blank line, directly before `For each finding:`. In `code-reviewer.md` it goes directly under `## Output Format`, before `For each bug found:`.
 5. `skills/adversarial-review/SKILL.md`, step 5: after the sentence beginning `This question is not a tracker item`, add:
    ```
-   If the report opens with a Summary, record it in the tracker's `Summary:` line and give it to your partner in plain words before your first finding question in that pass, or before the report if no finding is asked.
+   If the report opens with a Summary, record it in the tracker's `Summary:` line and give it to your partner in plain words before your first finding question in that pass, or before the report if no finding is asked. If the report ends with `Not read:`, copy that line into the tracker and repeat it in your final report.
    ```
 6. `shared/trackers.md`, review tracker header: a new bullet directly after the `Goal:` bullet:
    ```
@@ -71,7 +71,7 @@ Exact text, in fenced blocks. Line wrapping may follow each file's existing styl
 8. `skills/adversarial-review/code-reviewer.md`, tests:
    - In How to Read, the bullet beginning `- For each new or changed test` is replaced in full by:
      ```
-     - For each new or changed test, name the production change that would make it fail. Report as a bug, at least MEDIUM: a test no production change could fail; a test that checks its own setup, such as an assertion on a mock or an expected value computed by the code under test; and a success criterion or stated failure behavior in the spec that no test would catch breaking. A test that fails only when a deliberate value changes, such as a stylesheet value, copy text or a config default, is a change detector: report it as LOW.
+     - For each new or changed test, name the production change that would make it fail. Report as a bug, at least MEDIUM: a test no production change could fail; a test that checks its own setup, such as an assertion on a mock or an expected value computed by the code under test; and a success criterion or stated failure behavior in the spec that no test would catch breaking. A test that fails only when a deliberate value the spec does not state changes, such as a stylesheet value, copy text or a config default, is a change detector: report it as LOW.
      ```
    - In What This Review Is NOT, the bullet beginning `- Not a test review.` is replaced in full by:
      ```
@@ -105,8 +105,8 @@ No new placeholder inputs and no new external calls.
 | No `Summary:` | No line written, nothing told |
 | A summary in the second pass (fix check) | Same rule, for that pass; the first pass's line stays |
 | A code finding with `Category: Spec` | Follows step 5: asked, unless it is a major that plainly does not block the recorded goal, which is deferred with a notice; a fix goes through `dietpowers:update-spec` |
-| A code review given `REQUIREMENTS` and no spec | Harm from following them is reported under its checklist category and handled as an ordinary finding |
-| The code reviewer cannot read all the moved code or callees | It names what it did not read |
+| A code review given `REQUIREMENTS` and no spec | Harm from following them is also `Category: Spec`; with no approved spec to update, it is fixed as an ordinary finding |
+| The code reviewer cannot read all the moved code or callees | It ends its report with `Not read:`; the review copies the line into the tracker and repeats it in the final report |
 | Resume with a tracker that has no `Summary:` line | Not a missing field; resume proceeds |
 
 ## Success criteria
@@ -116,9 +116,9 @@ Each is checked by `bash tests/skills/check-skills.sh`, which exits 0 after the 
 1. `skills/brainstorm/SKILL.md` contains `how often and how unattended the code will run` and `returns something well-formed but empty, or is rerun`, and no longer contains `what should happen when each external call fails or is rerun.`
 2. `spec-reviewer.md` contains `Behavior the spec keeps from existing code ("as today") is part of the design` and `3. Unstated or costly failure.`, and no longer contains `3. Unstated failure.`
 3. `spec-reviewer.md` contains `told apart from a real result` and `cost when the code runs as often as the spec says`.
-4. `code-reviewer.md` contains `which is reviewed as new code`, `report it with Category: Spec`, `Read the functions the changed code calls outside the diff`, `[from checklist above, or Spec]`, `Perf, Spec.` and `name what you did not read`
+4. `code-reviewer.md` contains `which is reviewed as new code`, `report it with Category: Spec`, `Read the functions the changed code calls outside the diff`, `[from checklist above, or Spec]`, `Perf, Spec.` and ``end the report with `Not read:` ``
 5. `spec-reviewer.md`, `plan-reviewer.md` and `code-reviewer.md` each contain `If several findings share one cause`.
-6. `adversarial-review/SKILL.md` contains `If the report opens with a Summary, record it in the tracker's`.
+6. `adversarial-review/SKILL.md` contains `If the report opens with a Summary, record it in the tracker's` and `copy that line into the tracker and repeat it in your final report`.
 7. `shared/trackers.md` contains `` `Summary:` the reviewer's summary of a shared cause `` and `a tracker without it is not missing a field`.
 8. `README.md` contains `whether kept behavior still fits`, `behavior kept from existing code` and `reports harm from following the spec as a Spec finding`.
 9. Every check `check-skills.sh` ran before this change still passes.
