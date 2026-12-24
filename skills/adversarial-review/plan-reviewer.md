@@ -39,6 +39,8 @@ Rules:
 - Not a style review, and no suggested extras. A missing safeguard whose absence causes a
   failure is a finding; a nice-to-have is not.
 
+If several findings share one cause, or together show the approach itself is wrong, open the report with `Summary:` in one or two sentences naming the cause and the findings. Otherwise write no `Summary:` line.
+
 For each finding:
 
 ### ISSUE N: [short title]

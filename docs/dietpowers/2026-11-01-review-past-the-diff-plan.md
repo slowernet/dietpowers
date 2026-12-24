@@ -76,13 +76,13 @@ Exact text, in fenced blocks. Line wrapping may follow each file's existing styl
 
 ## References
 
-- `tests/skills/check-skills.sh`: `fail()` at line 8; reviewer prompt assertions under the comment `# Reviewer prompts:`; `R` is the review `SKILL.md`, `B` the brainstorm `SKILL.md`, `T` is `shared/trackers.md`; `docs/background.md` assertions under `# docs/background.md describes the research step.` Presence is `grep -qF "..." file || fail "..."`; absence is `grep -qF "..." file && fail "..."`.
+- `tests/skills/check-skills.sh`: `fail()` at line 8; reviewer prompt assertions under the comment `# Reviewer prompts:`; `R` is the review `SKILL.md`, `B` the brainstorm `SKILL.md`, `T` is `shared/trackers.md`; `docs/background.md` assertions under `# docs/background.md describes the research step.` Presence is `grep -qF "..." file || fail "..."`; absence is `grep -qF "..." file && fail "..."`. Fragments containing backticks need single quotes, or double quotes with escaped backticks when they also hold an apostrophe; in plain double quotes bash runs the backticked text.
 - `skills/adversarial-review/spec-reviewer.md` and `plan-reviewer.md` wrap lines near 95 characters; `grep -qF` matches within one line, so each fragment asserted below stays on one line. `code-reviewer.md`, both `SKILL.md` files, `shared/trackers.md` and `docs/background.md` keep one paragraph or bullet per line.
 - `skills/adversarial-review/code-reviewer.md` line 18 tells the reviewer to write "No bugs found" and stop; Constraint 3's `Not read:` sentence says "even when you found no bugs", so line 18 stays as it is.
 
 ## Tasks
 
-### - [ ] Task 1: Add the review rules and their checks
+### - [x] Task 1: Add the review rules and their checks
 
 Files:
 - Modify: `tests/skills/check-skills.sh`, `skills/brainstorm/SKILL.md`, `skills/adversarial-review/spec-reviewer.md`, `skills/adversarial-review/plan-reviewer.md`, `skills/adversarial-review/code-reviewer.md`, `skills/adversarial-review/SKILL.md`, `shared/trackers.md`, `docs/background.md`
