@@ -80,7 +80,7 @@ Exact text, in fenced blocks. Line wrapping may follow each file's existing styl
 8. `skills/adversarial-review/code-reviewer.md`, tests:
    - In How to Read, the bullet beginning `- For each new or changed test` is replaced in full by:
      ```
-     - For each new or changed test, name the production change that would make it fail. Report as a bug, at least MEDIUM: a test no production change could fail; a test that checks its own setup, such as an assertion on a mock or an expected value computed by the code under test; and a success criterion or stated failure behavior in the spec that no test would catch breaking. A test that only restates a static file or a declared value, such as prompt wording, a document, a stylesheet value or a config default, is a change detector: report it as LOW. Never ask for one, even when the spec states the text; ask for a test of the behavior that depends on it.
+     - For each new or changed test, name the production change that would make it fail. Report as a bug, graded by the harm of the break it would let through: a test no production change could fail; a test that checks its own setup, such as an assertion on a mock or an expected value computed by the code under test; and a success criterion or stated failure behavior in the spec that no test would catch breaking. A test that only restates a static file or a declared value, such as prompt wording, a document, a stylesheet value or a config default, is a change detector: report it as LOW. Never ask for one, even when the spec states the text; ask for a test of the behavior that depends on it.
      ```
    - In What This Review Is NOT, the bullet beginning `- Not a test review.` is replaced in full by:
      ```
@@ -91,6 +91,71 @@ Exact text, in fenced blocks. Line wrapping may follow each file's existing styl
    A test with no such change is a finding, and so is one that only restates a static file or a declared value.
    ```
    In `docs/background.md`, the `plan-reviewer.md` bullet's `tests that cannot fail` becomes `tests that cannot fail or only restate a static file`.
+10. Calibration, exact replacements (old text, then new):
+    - `skills/adversarial-review/code-reviewer.md`: the text beginning ``You are a hostile reviewer. Your job is to find bugs, not to`` becomes:
+      ```
+      You are reviewing code you did not write. It may be correct. Your job is to find the bugs that are really there and prove each one.
+      ```
+    - `skills/adversarial-review/code-reviewer.md`: the text beginning ``- **Guilty until proven innocent.** Every line of code is a`` becomes:
+      ```
+      - **Look before you claim.** Before you report something missing, look for where it is already handled.
+      ```
+    - `skills/adversarial-review/code-reviewer.md`: the text beginning ``- **No "potential issue" hedging.** If something looks wrong`` becomes:
+      ```
+      - **Say what you could not confirm.** State a proven bug plainly. If part of it is unconfirmed, say which part.
+      ```
+    - `skills/adversarial-review/code-reviewer.md`: the text beginning ``that trigger the bug. Don't hand-wave.`` becomes:
+      ```
+      that trigger the bug, with the expected and the actual result. If a finding rests on the spec, quote the line. Don't hand-wave.
+      ```
+    - `skills/adversarial-review/code-reviewer.md`: the text beginning ``Report as a bug, at least MEDIUM: a test no production chang`` becomes:
+      ```
+      Report as a bug, graded by the harm of the break it would let through: a test no production change could fail;
+      ```
+    - `skills/adversarial-review/spec-reviewer.md`: the text beginning ``You are a hostile reviewer of a design spec. Your job is to`` becomes:
+      ```
+      You are reviewing a design spec you did not write. It may be sound. Your job is to find where
+      it really lets an engineer build the wrong thing, or build something that fails, and to prove
+      each finding. Before you report something missing, look for where the spec or the existing code
+      already settles it, and quote the line a finding rests on. Say what you could not confirm.
+      ```
+    - `skills/adversarial-review/plan-reviewer.md`: the text beginning ``You are a hostile reviewer of an implementation plan. Your j`` becomes:
+      ```
+      You are reviewing an implementation plan you did not write. It may be sound. Your job is to
+      find where following it exactly would really produce broken software, or software that does not
+      meet the spec, and to prove each finding. Before you report something missing, look for where the
+      plan, the spec or the existing code already settles it, and quote the line a finding rests on.
+      Say what you could not confirm.
+      ```
+    - `skills/adversarial-review/SKILL.md`: the text beginning ``Then check each finding against the files and record the evi`` becomes:
+      ```
+      Then check each finding yourself and record under Verified how it was settled: a failing test, a run that reproduced it, or reading only, with the evidence. The answer can be that it holds, that it is wrong, or that you could not confirm it.
+      ```
+    - `skills/adversarial-review/SKILL.md`: the text beginning ``- A minor finding that holds and has one reasonable fix: mar`` becomes:
+      ```
+         - A finding your check showed to be wrong: mark it `rejected`, set its Question to `notice only`, and tell your partner in one line what shows it is wrong. Do not wait for a reply.
+         - Minor findings that hold: do not fix them by default. After the last question about a larger finding, list them in one message, one line each, say which you would fix and why, and end with `Reply with **the ones you suggest**, **all**, **none**, or **pause**.`; your partner may also name some. Mark the chosen ones `fix` and the rest `won't fix`. In the second pass, name them in the report without asking, and mark them `won't fix`.
+      ```
+    - `skills/adversarial-review/SKILL.md`: the text beginning ``and any finding you want to reject, downgrade, or fix in mor`` becomes:
+      ```
+      and any other major finding you could not confirm, want to downgrade, or could fix in more than one reasonable way: ask
+      ```
+    - `skills/adversarial-review/SKILL.md`: the text beginning ``then make it pass, and commit it. When the finding`` becomes:
+      ```
+      then make it pass, and commit it. If the test will not fail, the finding is not confirmed: set it back to `open` and decide it again as in step 5. When the finding
+      ```
+    - `shared/trackers.md`: the text beginning ``the file and line, or the calculation, that shows whether it`` becomes:
+      ```
+      whether it holds, is wrong or could not be confirmed, how that was settled (a failing test, a run that reproduced it, or reading only), and the file and line, output or calculation that shows it.
+      ```
+    - `shared/trackers.md`: the text beginning ```notice only` for a minor finding fixed without asking, or a`` becomes:
+      ```
+      `notice only` for a finding shown to be wrong, or a major
+      ```
+    - `docs/background.md`: the text beginning ``Minor findings with one obvious fix are fixed with a one-lin`` becomes:
+      ```
+      Each finding is checked first, and one shown to be wrong is rejected with a one-line notice. Every blocker, every major that blocks the goal or whose bearing on it is unclear, and any other major it could not confirm or could fix more than one way, comes to you one at a time with a recommendation. Minor findings come in one list, and only the ones you pick are fixed.
+      ```
 
 > **Changed 2026-12-23:** see the spec's note under Constraints.
 
@@ -109,16 +174,16 @@ Files:
 
 Interfaces: none change except the reviewer reports, which may open with `Summary:` and end with `Not read:`, and may use `Category: Spec`; and the review tracker header, which may hold `Summary:` and `Not read:` lines.
 
-Context: Global Constraints 1 to 9 hold the text to use; References above.
+Context: Global Constraints 1 to 10 hold the text to use; References above.
 
 Behavior:
 1. Add the checks in success criterion 2 to `check-skills.sh`, run it, and confirm it prints a `FAIL:` line for each before changing any other file.
-2. Make the edits in Global Constraints 1 to 9, word for word. Text not named there is unchanged.
+2. Make the edits in Global Constraints 1 to 10, word for word. Text not named there is unchanged.
 3. In `code-reviewer.md` the first occurrence of `Category: [from checklist above]` is the only one; the summary table and its example rows are unchanged.
 
 Tests: the spec's success criteria.
 
-1. The wording in Constraints 1 to 9 is in the files it names. Checked by reading the pull request's diff, with no standing test, because a test that a file contains its own text proves nothing.
+1. The wording in Constraints 1 to 10 is in the files it names. Checked by reading the pull request's diff, with no standing test, because a test that a file contains its own text proves nothing.
 2. `bash tests/skills/check-skills.sh` exits 0, and fails if `` `Summary:` `` is missing from any of the three reviewer prompts, `adversarial-review/SKILL.md` or `shared/trackers.md`, or `` `Not read:` `` from `code-reviewer.md`, `adversarial-review/SKILL.md` or `shared/trackers.md`.
 3. Every check `check-skills.sh` ran before this change still passes.
 

@@ -34,8 +34,8 @@ Each review item:
 
 - Heading: `### N. [status] <title> (<severity>, review <1|2>)`. Severity is `blocker`, `major` or `minor`.
 - **Finding:** the failure scenario and the proposed fix, in enough detail to decide on without the reviewer's report.
-- **Verified:** the file and line, or the calculation, that shows whether it holds. An item with no Verified line has not been checked yet.
-- **Question:** the question exactly as asked, kept while the item is `open`; `notice only` for a minor finding fixed without asking, or a major deferred because it does not block the recorded goal.
+- **Verified:** whether it holds, is wrong or could not be confirmed, how that was settled (a failing test, a run that reproduced it, or reading only), and the file and line, output or calculation that shows it. An item with no Verified line has not been checked yet.
+- **Question:** the question exactly as asked, kept while the item is `open`; `notice only` for a finding shown to be wrong, or a major deferred because it does not block the recorded goal.
 - **Decision:** the choice and its reason, dated.
 - **Fix:** what changed, and the commit, or `uncommitted`.
 
