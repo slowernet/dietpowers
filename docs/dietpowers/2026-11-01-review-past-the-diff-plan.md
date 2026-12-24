@@ -92,6 +92,10 @@ Exact text, in fenced blocks. Line wrapping may follow each file's existing styl
    ```
    In `docs/background.md`, the `plan-reviewer.md` bullet's `tests that cannot fail` becomes `tests that cannot fail or only restate a static file`.
 10. Calibration, exact replacements (old text, then new):
+    - `skills/adversarial-review/code-reviewer.md`: the bullet `- Assume every external call fails.` becomes:
+      ```
+      - Assume every external call fails. For each loop, count the external calls one run makes, and how many more it makes when all of them fail.
+      ```
     - `skills/adversarial-review/code-reviewer.md`: the text beginning ``You are a hostile reviewer. Your job is to find bugs, not to`` becomes:
       ```
       You are reviewing code you did not write. It may be correct. Your job is to find the bugs that are really there and prove each one.

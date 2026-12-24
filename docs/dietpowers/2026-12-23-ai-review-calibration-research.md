@@ -14,6 +14,7 @@ For issue #31, build a small replay test first, then make four edits to the revi
 - [Who checks the reviewer](#who-checks-the-reviewer)
 - [What Google's curation teaches](#what-googles-curation-teaches)
 - [What this means for dietpowers](#what-this-means-for-dietpowers)
+- [What the replay found](#what-the-replay-found)
 - [How much to trust this report](#how-much-to-trust-this-report)
 
 ## Words used in this report
@@ -113,6 +114,28 @@ Keep this branch's instruction to read functions outside the diff. Sashiko also 
 - A 1 to 10 severity or confidence score with a cutoff. Greptile found its model's scores "nearly random" in 2024 ([Greptile](https://www.greptile.com/blog/make-llms-shut-up)).
 - A target for the fix or rejection rate. The agent could meet it by changing its answers.
 - Two proposals in issue #31: the `Matters when:` field, since step 5 already asks whether a trigger exists now, and `REVIEW_FOCUS` (a list of risk areas sent to the reviewer), until a replay shows it helps.
+
+## What the replay found
+
+On 2026-12-23 three versions of the code reviewer each reviewed rep PR #366 three times, from a copy of the code before its later fixes (`rep` commit `00603758`) with no access to later history. "Old" is version 0.2.0. "New" is issue #31 with the neutral wording. "Final" adds one sentence telling the reviewer to count the external calls each loop makes, and how many more when all of them fail.
+
+| Known bug | Old | New | Final |
+|---|---|---|---|
+| Blank reply saved as an empty result | 2 of 3 | 3 of 3 | 3 of 3 |
+| Backslash in article text corrupts the prompt | 3 of 3 | 3 of 3 | 3 of 3 |
+| Failed batches re-sent one article at a time, whatever the cause | 0 of 3 | 0 of 3 | 3 of 3 |
+| One Redis call per actor name | 0 of 3 | 0 of 3 | 0 of 3 |
+
+The new and final reviewers also found, in all six runs, that an article the model leaves out of its reply is saved as finished. The spec asked for that. The old reviewer never reported it.
+
+| Average per run | Old | New | Final |
+|---|---|---|---|
+| Findings graded serious (blocker or major) | 1.7 | 4.3 | 4.0 |
+| All findings | 4.7 | 8.0 | 7.0 |
+
+On rep PR #353, a small change with no known bugs, the old reviewer reported nothing and the new one reported two minor findings. The final version was not run on it.
+
+These are few runs on one change, so they show only large differences. The final sentence was added after seeing which bugs were missed, so its result on this change is not independent evidence that it works elsewhere. The agent that wrote the prompts also scored the runs, and it checked only a sample of the extra findings.
 
 ## How much to trust this report
 

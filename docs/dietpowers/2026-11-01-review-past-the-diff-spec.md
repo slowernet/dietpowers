@@ -96,6 +96,10 @@ Exact text, in fenced blocks. Line wrapping may follow each file's existing styl
    ```
    In `docs/background.md`, the `plan-reviewer.md` bullet's `tests that cannot fail` becomes `tests that cannot fail or only restate a static file`.
 10. Calibration, exact replacements (old text, then new):
+    - `skills/adversarial-review/code-reviewer.md`: the bullet `- Assume every external call fails.` becomes:
+      ```
+      - Assume every external call fails. For each loop, count the external calls one run makes, and how many more it makes when all of them fail.
+      ```
     - `skills/adversarial-review/code-reviewer.md`: the text beginning ``You are a hostile reviewer. Your job is to find bugs, not to`` becomes:
       ```
       You are reviewing code you did not write. It may be correct. Your job is to find the bugs that are really there and prove each one.
@@ -165,7 +169,7 @@ Exact text, in fenced blocks. Line wrapping may follow each file's existing styl
 
 > **Changed 2026-12-23 (test checks):** Constraint 8, new Constraint 9 and the matching text in Constraint 7: the code and plan reviewers treat a test that only restates a static file or a declared value as a finding, and never ask for one (from: only values the spec does not state). The success criteria no longer test prompt wording; the checks fall from 37 to the 8 that keep two labels in step across files. Why: the code reviewer had asked for tests of this change's own wording. Requested by the partner: "we never want to test things that are essentially static files or other truisms".
 
-> **Changed 2026-12-23 (calibration):** new Constraint 10, and Constraint 8 grades test findings by harm (from at least MEDIUM). Reviewers start neutral and must show proof (from assuming the work is broken); the review records how each finding was settled and can reject one or say it could not confirm it; minor findings are fixed only when the partner picks them (from fixed by default). Why: the partner asked what makes reviews converge and who checks the reviewer; 92% of about 575 past findings were fixed and one was rejected. Evidence: `docs/dietpowers/2026-12-23-ai-review-calibration-research.md`. Approved by the partner on 2026-12-23, with a replay on rep PR #366 before shipping.
+> **Changed 2026-12-23 (calibration):** new Constraint 10, and Constraint 8 grades test findings by harm (from at least MEDIUM). Reviewers start neutral and must show proof (from assuming the work is broken); the review records how each finding was settled and can reject one or say it could not confirm it; minor findings are fixed only when the partner picks them (from fixed by default). Why: the partner asked what makes reviews converge and who checks the reviewer; 92% of about 575 past findings were fixed and one was rejected. Evidence: `docs/dietpowers/2026-12-23-ai-review-calibration-research.md`. Approved by the partner on 2026-12-23, with a replay on rep PR #366 before shipping. After the replay missed the retry bug, the reviewer was also told to count external calls per loop, and three more runs found it each time.
 
 ## Design
 
