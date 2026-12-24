@@ -91,7 +91,7 @@ Exact text, in fenced blocks. Line wrapping may follow each file's existing styl
      - Not a request for more tests. Report missing coverage only for a behavior the spec states, naming the behavior and the break no test would catch.
      ```
 
-> **Changed 2026-12-23:** Constraints 5 and 6: the summary and `Not read:` lines are saved with the findings in steps 4 and 7 (from step 5), and step 6 gains a rule for findings about tests. Why: the code review found that a session ending after step 4 lost both lines, and that a missing test for working code cannot fail first. Approved by the partner's instruction to take recommended fixes; listed in the pull request for their review.
+> **Changed 2026-12-23:** Constraints 5 and 6: the summary and `Not read:` lines are saved with the findings in steps 4 and 7 (from step 5), and step 6 gains a rule for findings about tests. Why: the code review found that a session ending after step 4 lost both lines, and that a missing test for working code cannot fail first. Success criteria 1, 6, 7 and 10 now cover stated behavior that `check-skills.sh` missed. Made under the partner's instructions of 2026-12-23 to take the recommended solutions and finish #31; the pull request lists it for their review.
 
 ## Design
 
@@ -110,6 +110,8 @@ Data flow: the review skill dispatches the reviewer as today. A report that open
 
 Error handling: a report with no `Summary:` changes nothing; a resumed tracker without the line is complete (Constraint 6).
 
+> **Changed 2026-12-23:** follows the change to Constraints 5 and 6; see the note there.
+
 ## Inputs and failure behavior
 
 No new placeholder inputs and no new external calls.
@@ -124,6 +126,8 @@ No new placeholder inputs and no new external calls.
 | The code reviewer cannot read all the moved code or callees | It ends its report with `Not read:`; the review saves the line in the tracker with the findings and repeats it in the final report |
 | Resume with a tracker that has no `Summary:` line | Not a missing field; resume proceeds |
 
+> **Changed 2026-12-23:** follows the change to Constraints 5 and 6; see the note there.
+
 ## Success criteria
 
 Each is checked by `bash tests/skills/check-skills.sh`, which exits 0 after the change.
@@ -133,11 +137,13 @@ Each is checked by `bash tests/skills/check-skills.sh`, which exits 0 after the 
 3. `spec-reviewer.md` contains `told apart from a real result` and `cost when the code runs as often as the spec says`.
 4. `code-reviewer.md` contains `which is reviewed as new code`, `report it with Category: Spec`, `Read the functions the changed code calls outside the diff`, `[from checklist above, or Spec]`, `Perf, Spec.` and ``end the report with `Not read:` ``
 5. `spec-reviewer.md`, `plan-reviewer.md` and `code-reviewer.md` each contain `If several findings share one cause`.
-6. `adversarial-review/SKILL.md` contains ``If the report has a `Summary:`, give it to your partner in plain words before your first finding question in that pass``, ``Repeat any `Not read:` line in your final report``, ``with the report's `Summary:` and `Not read:` lines if it has them``, ``review-2 items, with any `Summary:` and `Not read:` lines`` and `fails while the behavior it covers is broken`.
+6. `adversarial-review/SKILL.md` contains ``If the report has a `Summary:`, give it to your partner in plain words before your first finding question in that pass, or before the report if no finding is asked. Repeat any `Not read:` line in your final report``, ``with the report's `Summary:` and `Not read:` lines if it has them``, ``review-2 items, with any `Summary:` and `Not read:` lines`` and `fails while the behavior it covers is broken, then restore the code; removing a test needs no failing test first`.
 7. `shared/trackers.md` contains `` `Summary:` the reviewer's summary of a shared cause ``, ``and `Not read:` what it could not read`` and `a tracker without them is not missing a field`.
 8. `docs/background.md` contains `whether kept behavior still fits`, `behavior kept from existing code` and `reports harm from following the spec as a Spec finding`.
 9. Every check `check-skills.sh` ran before this change still passes.
 10. `code-reviewer.md` contains ``Otherwise write no `Summary:` line.``, `and what you did not read, even when you found no bugs`, `a test no production change could fail`, `stated failure behavior in the spec that no test would catch breaking`, `a test that checks its own setup`, `is a change detector: report it as LOW` and `Report missing coverage only for a behavior the spec states`, and no longer contains `Not a test review`; `docs/background.md` contains `spec behavior no test would catch breaking`.
+
+> **Changed 2026-12-23:** follows the change to Constraints 5 and 6; see the note there.
 
 ## Assumptions
 
@@ -145,6 +151,8 @@ Each is checked by `bash tests/skills/check-skills.sh`, which exits 0 after the 
 2. The xdg `code-review-agent` prompt itself has no instruction to price failures, read callees or check moved code; on #366 those came from the dispatching session's added focus. Its likely contributions, used here: correctness judged without treating the spec as settled, attention to surrounding context, and findings framed together. Unverified beyond one steered run (#366) and one unsteered run (#373).
 3. Spec check 3's cost question needs the spec to say how often the code runs. Brainstorm step 5 now asks it. A spec written without brainstorm may not say, and the reviewer then reports nothing about cost; the partner accepted that gap.
 4. #30 merged as #32 and shipped in 0.2.0; this branch is rebased onto it.
+
+> **Changed 2026-12-23:** follows the change to Constraints 5 and 6; see the note there.
 
 ## References
 

@@ -232,7 +232,7 @@ grep -qF "Not a test review" "$CR" && fail "code-reviewer.md: still says 'Not a 
 for n in spec-reviewer plan-reviewer code-reviewer; do
   grep -qF "If several findings share one cause" "$SKILLS_DIR/adversarial-review/$n.md" || fail "$n.md: no shared-cause summary"
 done
-for want in 'If the report has a `Summary:`, give it to your partner in plain words before your first finding question in that pass' 'Repeat any `Not read:` line in your final report' "with the report's \`Summary:\` and \`Not read:\` lines if it has them" 'review-2 items, with any `Summary:` and `Not read:` lines' "fails while the behavior it covers is broken"; do
+for want in 'If the report has a `Summary:`, give it to your partner in plain words before your first finding question in that pass, or before the report if no finding is asked. Repeat any `Not read:` line in your final report' "with the report's \`Summary:\` and \`Not read:\` lines if it has them" 'review-2 items, with any `Summary:` and `Not read:` lines' "fails while the behavior it covers is broken, then restore the code; removing a test needs no failing test first"; do
   grep -qF "$want" "$R" || fail "review SKILL.md: missing '$want'"
 done
 for want in "\`Summary:\` the reviewer's summary of a shared cause" 'and `Not read:` what it could not read' "a tracker without them is not missing a field"; do
