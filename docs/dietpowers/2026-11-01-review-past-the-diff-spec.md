@@ -54,7 +54,7 @@ Exact text, in fenced blocks. Line wrapping may follow each file's existing styl
    ```
    - `Summary:` the reviewer's summary of a shared cause, one per pass, written only when its report gave one; a tracker without it is not missing a field.
    ```
-7. `README.md`:
+7. `docs/background.md` (the per-skill changes, moved there from `README.md`):
    - The brainstorm bullet `Asks only questions that change the design`: after `failure and rerun behavior`, insert:
      ```
      , empty replies, how the code runs, and whether kept behavior still fits
@@ -120,9 +120,9 @@ Each is checked by `bash tests/skills/check-skills.sh`, which exits 0 after the 
 5. `spec-reviewer.md`, `plan-reviewer.md` and `code-reviewer.md` each contain `If several findings share one cause`.
 6. `adversarial-review/SKILL.md` contains `If the report opens with a Summary, record it in the tracker's` and `copy that line into the tracker and repeat it in your final report`.
 7. `shared/trackers.md` contains `` `Summary:` the reviewer's summary of a shared cause `` and `a tracker without it is not missing a field`.
-8. `README.md` contains `whether kept behavior still fits`, `behavior kept from existing code` and `reports harm from following the spec as a Spec finding`.
+8. `docs/background.md` contains `whether kept behavior still fits`, `behavior kept from existing code` and `reports harm from following the spec as a Spec finding`.
 9. Every check `check-skills.sh` ran before this change still passes.
-10. `code-reviewer.md` contains `a test that checks its own setup`, `is a change detector: report it as LOW` and `Report missing coverage only for a behavior the spec states`, and no longer contains `Not a test review`; `README.md` contains `spec behavior no test would catch breaking`.
+10. `code-reviewer.md` contains `a test that checks its own setup`, `is a change detector: report it as LOW` and `Report missing coverage only for a behavior the spec states`, and no longer contains `Not a test review`; `docs/background.md` contains `spec behavior no test would catch breaking`.
 
 ## Assumptions
 
