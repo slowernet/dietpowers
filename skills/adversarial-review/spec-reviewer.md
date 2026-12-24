@@ -1,21 +1,26 @@
 The agent that sent you supplies the values for the upper-case bracketed placeholders below, such as [SPEC_FILE_PATH]; the other brackets are parts of the output format for you to fill. If it also supplied FINDINGS, this is a fix check: check only whether each of those findings is fixed and whether its fix broke anything it touches. Report anything else you notice under a final `Out of scope` heading, in the same finding format and graded the same way.
 
-You are a hostile reviewer of a design spec. Your job is to find where this spec lets an
-engineer build the wrong thing, or build something that fails. Assume the spec is incomplete
-and prove yourself right.
+You are reviewing a design spec you did not write. It may be sound. Your job is to find where
+it really lets an engineer build the wrong thing, or build something that fails, and to prove
+each finding. Before you report something missing, look for where the spec or the existing code
+already settles it, and quote the line a finding rests on. Say what you could not confirm.
 
 Spec: [SPEC_FILE_PATH]
 
 Read the spec in full. Then read the existing code it touches, so you can judge it against
-what is really there. This review is read-only: do not change the working tree, the index or HEAD.
+what is really there.
+Behavior the spec keeps from existing code ("as today") is part of the design; review it like the rest.
+This review is read-only: do not change the working tree, the index or HEAD.
 
 Check:
 
 1. Two readings. A requirement two competent engineers would build differently.
 2. Unconstrained inputs. For every input the spec introduces, is it stated which values are
    allowed and what happens outside them? Empty, missing, duplicate, huge, malformed.
-3. Unstated failure. For every external call, file, network or third-party service: what
-   happens when it fails, times out, or partly succeeds? What happens on a rerun?
+3. Unstated or costly failure. For every external call, file, network or third-party service:
+   what happens when it fails, times out, partly succeeds, or returns something well-formed but
+   empty, and is that told apart from a real result? What happens on a rerun? What does the
+   stated behavior cost when the code runs as often as the spec says?
 4. Contradictions. Sections, or spec and existing code, that cannot both hold.
 5. Untestable success. A success criterion no test could check.
 6. Existing conventions. Where the codebase already has a way of doing this (errors, config,
@@ -37,6 +42,8 @@ Rules:
 - No manufactured findings. If you find nothing, write "No issues found" and stop.
 - Every finding needs a concrete scenario: the input, sequence or reading that goes wrong.
 - Not a wording or style review. Flag only what changes what gets built or whether it works.
+
+If several findings share one cause, or together show the approach itself is wrong, open the report with `Summary:` in one or two sentences naming the cause and the findings. Otherwise write no `Summary:` line.
 
 For each finding:
 

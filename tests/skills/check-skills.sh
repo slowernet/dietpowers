@@ -214,6 +214,14 @@ grep -qF "in group order" "$SKILLS_DIR/triage-open-items/SKILL.md" || fail "tria
 grep -qF "and open items" README.md docs/background.md && fail "README.md or docs/background.md: 'open items' used for anything left open"
 
 
+# Labels the reviewers write and the review reads: each file that uses one still names it.
+for f in "$R" "$T" "$SKILLS_DIR"/adversarial-review/{spec,plan,code}-reviewer.md; do
+  grep -qF '`Summary:`' "$f" || fail "$f: no Summary: label"
+done
+for f in "$R" "$T" "$SKILLS_DIR/adversarial-review/code-reviewer.md"; do
+  grep -qF '`Not read:`' "$f" || fail "$f: no Not read: label"
+done
+
 # Making recommendations: one shared file, read at the start of review step 5 only; no out-of-scope special rule.
 MR="shared/making-recommendations.md"
 if [ -f "$MR" ]; then

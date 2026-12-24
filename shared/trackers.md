@@ -25,6 +25,7 @@ Review tracker header:
 - The values passed to the first reviewer: the prompt file, and whichever of `SPEC_FILE_PATH`, `PLAN_FILE_PATH`, `SPEC_AND_PLAN_PATHS`, `REQUIREMENTS` (verbatim) and `BASE_SHA` apply. The second pass reuses them.
 - `FIX_BASE:` for a code review, once recorded.
 - `Goal:` the goal the review serves, quoted from the spec's Goal section or from `REQUIREMENTS`, and how exact, complete or correct the work must be, in your partner's words where they gave them. Recorded at review step 5.
+- `Summary:` the reviewer's summary of a shared cause, and `Not read:` what it could not read, one of each per pass, naming the pass, written only when its report has them; a tracker without them is not missing a field.
 - `Second pass:` one of `pending`, `done (N findings)`, `not run (<reason>)`.
 
 Brainstorm tracker header: `Stage: brainstorm`, the request, `Branch:`, `Research:`, left empty until the research step runs and then `skipped, <reason>` if it is skipped, and `Spec:`, left empty until the spec file is saved. A brainstorm tracker has no `Second pass:` line.
@@ -33,8 +34,8 @@ Each review item:
 
 - Heading: `### N. [status] <title> (<severity>, review <1|2>)`. Severity is `blocker`, `major` or `minor`.
 - **Finding:** the failure scenario and the proposed fix, in enough detail to decide on without the reviewer's report.
-- **Verified:** the file and line, or the calculation, that shows whether it holds. An item with no Verified line has not been checked yet.
-- **Question:** the question exactly as asked, kept while the item is `open`; `notice only` for a minor finding fixed without asking, or a major deferred because it does not block the recorded goal.
+- **Verified:** whether it holds, is wrong or could not be confirmed, how that was settled (a failing test, a run that reproduced it, or reading only), and the file and line, output or calculation that shows it. An item with no Verified line has not been checked yet.
+- **Question:** the question exactly as asked, kept while the item is `open`; `notice only` for a finding shown to be wrong, or a major deferred because it does not block the recorded goal.
 - **Decision:** the choice and its reason, dated.
 - **Fix:** what changed, and the commit, or `uncommitted`.
 
